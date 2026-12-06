@@ -1,6 +1,249 @@
-/* Phase 2 test only. Replaced in Phase 3. */
+/* ===== Tokens (palette from CLAUDE.md, do not add colors) ===== */
+:root {
+  --wall: #2A1B24;
+  --wall-2: #33222B;
+  --mortar: #1C1118;
+  --wall-accent: #5B3D50;
+  --ink: #0D0A0C;
+  --cream: #F2E6BE;
+  --tan: #C8B88A;
+  --white: #FFFFFF;
+  --grey: #8C8590;
+  --yellow: #F8D23C;
+  --cyan: #5FD4F2;
+  --green: #3FA85A;
+  --green-light: #8EE3A0;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
 body {
-  background: #2A1B24;
-  color: #F2E6BE;
-  font-family: system-ui, sans-serif;
+  background-color: var(--wall);
+  background-image:
+    repeating-linear-gradient(0deg, var(--mortar) 0 2px, transparent 2px 20px),
+    repeating-linear-gradient(90deg, var(--mortar) 0 2px, transparent 2px 40px);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(0deg, rgba(13, 10, 12, 0.08) 0 1px, transparent 1px 3px);
+}
+
+.page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 20px 28px;
+  text-align: center;
+}
+
+/* Pixel font: short labels only */
+.name, .link-btn, .section-label, .stat dt, .stat dd,
+.chip, .lock, .ticker, .pct, .copy, .caption p {
+  font-family: var(--font-pixel);
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+/* ===== Hero ===== */
+.portrait {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--ink);
+}
+
+.name {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+.handle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--green-light);
+}
+
+.caption {
+  margin: 20px 2px 0;
+  padding: 12px 10px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--white);
+  text-align: left;
+}
+
+.caption p {
+  margin: 0;
+  font-size: 8px;
+  line-height: 2;
+}
+
+.caption-line1 { color: var(--white); }
+.caption-line2 { color: var(--yellow); }
+
+/* ===== Link buttons ===== */
+.links {
+  display: grid;
+  gap: 16px;
+  margin: 32px 4px 0;
+}
+
+.link-btn {
+  display: block;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 8px;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: -4px 0 0 var(--green), 0 0 0 2px var(--cream);
+}
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 5px;
+}
+
+/* ===== Stats ===== */
+.stats {
+  margin: 40px 2px 0;
+  text-align: left;
+}
+
+.section-label {
+  margin: 0 0 14px;
+  font-size: 8px;
+  color: var(--grey);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+}
+
+.stat {
+  padding: 10px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--wall-accent);
+}
+
+.stat dt {
+  font-size: 8px;
+  color: var(--tan);
+}
+
+.stat dd {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--green-light);
+}
+
+.source {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+/* ===== Cards ===== */
+.cards {
+  display: grid;
+  gap: 18px;
+  margin: 40px 2px 0;
+  text-align: left;
+}
+
+.card {
+  position: relative;
+  padding: 14px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--k);
+}
+
+.card--cyan   { --k: var(--cyan); }
+.card--green  { --k: var(--green); }
+.card--yellow { --k: var(--yellow); }
+.card--locked { --k: var(--grey); }
+
+.chip {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 5px 7px;
+  background: var(--k);
+  color: var(--ink);
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tan);
+}
+
+.lock {
+  position: absolute;
+  top: 19px;
+  right: 14px;
+  font-size: 8px;
+  color: var(--yellow);
+}
+
+.positions {
+  list-style: none;
+  margin: 4px 0 12px;
+  padding: 0;
+}
+
+.positions li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  color: var(--grey);
+}
+
+.ticker, .pct {
+  flex: none;
+  font-size: 8px;
+}
+
+.bar {
+  height: 8px;
+  background: var(--wall-accent);
+}
+
+.bar--1 { flex: 1; }
+.bar--2 { flex: 0.6; }
+.bar--3 { flex: 0.35; }
+
+/* ===== Footer ===== */
+.footer { margin: 28px 0 0; }
+
+.disclaimer {
+  margin: 0;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.copy {
+  margin: 8px 0 0;
+  font-size: 8px;
+  color: var(--grey);
 }
