@@ -258,3 +258,44 @@ body {
   .link-btn:hover,
   .link-btn:active { transform: none; }
 }
+
+/* ===== Desktop (768px and wider) ===== */
+@media (min-width: 768px) {
+  .page {
+    max-width: 880px;
+    padding: 64px 32px 36px;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    text-align: left;
+  }
+
+  .portrait {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+    flex: none;
+  }
+
+  .name { margin-top: 0; }
+
+  .caption { margin: 16px 0 0; }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+    margin: 48px auto 0;
+  }
+
+  .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .card--locked { grid-column: 1 / -1; }
+
+  .positions { max-width: 560px; }
+}
