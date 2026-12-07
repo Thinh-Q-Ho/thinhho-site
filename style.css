@@ -247,3 +247,14 @@ body {
   font-size: 8px;
   color: var(--grey);
 }
+
+/* ===== Motion: 2px step nudge on buttons (no easing, pixel feel) ===== */
+@media (hover: hover) {
+  .link-btn:hover { transform: translateX(2px); color: var(--white); }
+}
+.link-btn:active { transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .link-btn:hover,
+  .link-btn:active { transform: none; }
+}
