@@ -26,6 +26,7 @@ and brand sponsors.
   Analytics automatically.
 - The only external resource allowed is the Press Start 2P font
   (Google Fonts).
+- Never run git commands (add, commit, push, reset, checkout or any other). Thinh runs all git commands himself.
 
 ## Design rules (calm 8-bit, based on Thinh's video style)
 - Palette only:
