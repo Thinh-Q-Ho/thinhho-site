@@ -299,3 +299,18 @@ body {
 
   .positions { max-width: 560px; }
 }
+
+/* ===== Pixel icons in link buttons ===== */
+.link-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--green-light);
+  shape-rendering: crispEdges;
+}
